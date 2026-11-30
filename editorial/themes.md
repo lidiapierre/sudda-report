@@ -32,7 +32,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 - Courageous Tourist Saves Street Puppy For Exact Duration Of 10-Day Stay
 - Woman Who Adopted Puppy For Instagram Releases It "Back To Its Natural Habitat" Outside Hotel At Checkout
 - Influencer Waits 45 Minutes For Fishermen To Leave So She Can Get Authentic Fishing Village Shot
-- Content Creator Discovers Hidden Gem Previously Discovered By 40,000 Other Content Creators
 - Influencer Posts Heartfelt Caption About Embracing The Simple Life From Villa With Staff Of Nine
 - Man Mourns That Sri Lanka "Isn't What It Was Five Years Ago," When He Arrived To Open A Café
 - Woman Who Has Lived In Ahangama For Three Weeks Now Refers To It As "My Village"
