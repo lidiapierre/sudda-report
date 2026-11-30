@@ -14,6 +14,7 @@ source: Lidia, 2026-11-30
 - Disrespectful tourists walking around in bikinis away from the beach
 - Wellness tourism
 - Beach boy romances
+- Surf kooks, surf camps and beginners (added by Lidia 2026-11-30): the learner who becomes an expert in a week, camps that sell the lifestyle more than the surfing. Local instructors and surfers are the skilled, patient ones.
 
 How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines).
 
@@ -37,3 +38,12 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 - Woman Who Has Lived In Ahangama For Three Weeks Now Refers To It As "My Village"
 
 When you write one of these, remove it from this list in the same change, or tell the editor to.
+
+## Proposed headline ideas: surf kooks and camps (waiting for Lidia's ticks)
+
+- Surf Camp Promises Guests Will "Ride Their First Wave In Seven Days," Defines Wave Broadly
+- Beginner Who Stood Up Once On Tuesday Now Finds Weligama "A Bit Crowded These Days"
+- Man On His Fourth Lesson Paddles Out At Main Point To "Test Himself," Tests Twenty Other People
+- Surf Camp Guest Pays 1,800 Euros To Be Pushed Into Whitewater By 14-Year-Old Who Learned For Free
+- Surf Camp Adds Yoga, Ice Baths And Breathwork To Fill The Six Hours A Day Nobody Is Surfing
+- Learner Blames Board, Wind, Tide, Crowd And Instructor, In That Order
