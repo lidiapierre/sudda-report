@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { getCategories } from "@/lib/content";
+import { site } from "@/lib/site";
+import { Wordmark } from "./Logo";
+
+export async function Masthead() {
+  const categories = await getCategories();
+  const today = new Intl.DateTimeFormat("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Colombo",
+  }).format(new Date());
+
+  return (
+    <header className="border-b-4 border-double border-ink">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 pb-4 pt-6 text-center">
+        <Link href="/" aria-label={`${site.name} home`}>
+          <Wordmark />
+        </Link>
+        <p className="font-ui text-xs text-muted">
+          {today} · <span className="italic">{site.tagline}</span>
+        </p>
+      </div>
+      <nav aria-label="Sections" className="border-t border-rule">
+        <ul className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 py-2 font-ui text-sm font-medium sm:justify-center">
+          {categories.map((c) => (
+            <li key={c.id} className="shrink-0">
+              <Link href={`/category/${c.slug}`} className="hover:text-maroon">
+                {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
+}

@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Sudda Report
 
-## Getting Started
+Satirical news about Sri Lanka for expats and tourists. Next.js 16 (App Router), Supabase, deployed on Vercel.
 
-First, run the development server:
+**Rule one: nothing publishes without the editor's approval.** Drafts go into a review queue, the editor reviews
+them in conversation with Claude, and a database trigger refuses to publish any article that lacks an approving
+review from an editor, so a bug can't bypass it.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it fits together
+
+```
+copywriting agent (Claude session, Opus 5.5) --> articles (status: in_review)
+                                              |
+             review in Claude (editor approves / requests changes / rejects)
+                                              |
+                              published --> public site (ISR, sitemap, RSS)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `src/app/(site)`: public pages (home, article, category, about), plus `sitemap`, `robots`, `feed.xml`, OG image
+- `.claude/skills/review-queue`: how Claude runs the review with the editor, in chat
+- `.claude/skills/write-article`: the copywriting agent's instructions. Voice and themes live in `editorial/`, not in code
+- `src/lib/ai/models.ts`: model policy (Opus 5.5 for the copywriter, Sonnet 5.5 for everything else)
+- `supabase/migrations`: schema, approval trigger, row level security
+- `docs/brand.md`: brand direction
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without Supabase env vars the public site shows five clearly-marked sample articles, so you can run it immediately.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run locally
 
-## Learn More
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Set up Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a Supabase project. Run `supabase/migrations/*.sql`, then `supabase/seed.sql` (SQL editor or `supabase db push`).
+2. Put the URL and anon key in `.env.local` (and in Vercel).
+3. Add the editor: `insert into editors (email) values ('you@example.com');`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Review is done in Claude, so there is no web login.
 
-## Deploy on Vercel
+## Copywriting agent
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+There is no API usage: the agent is a Claude session on **Opus 5.5** that follows the `write-article` skill
+(`.claude/skills/write-article`). It reads `editorial/`, writes one article, and files it in the review queue
+through the Supabase connector. Ask Claude to "write a Sudda Report article" (optionally with a theme), or run it on
+a schedule as a Claude scheduled task.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+It refuses to write until `editorial/style-guide.md` is switched from `status: placeholder` to `status: active`.
+The style guide is still to be agreed, so no editorial policy is baked in.
+
+## Deploy
+
+Import the repo into Vercel, add the env vars from `.env.example`, set `NEXT_PUBLIC_SITE_URL` to the real domain.
+
+## Not built yet
+
+Scheduled drafting, image search and generation, newsletter, comments, analytics, and a custom domain.
