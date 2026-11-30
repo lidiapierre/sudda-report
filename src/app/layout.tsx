@@ -15,7 +15,6 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, locale: site.locale},
   twitter: { card: "summary_large_image" },
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
-  icons: { icon: "/brand/mark.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
