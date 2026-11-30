@@ -12,7 +12,7 @@ tourist's gaze as the island's sun, and works at favicon size.
 | --- | --- | --- |
 | newsprint | `#fbf7ef` | page background |
 | ink | `#1b1715` | text |
-| maroon | `#7a1f2b` | masthead accent, satire banner, links on hover |
+| maroon | `#7a1f2b` | masthead accent, satire tag, links on hover |
 | saffron | `#e8a33d` | sun, highlights |
 | teal | `#0f6b6b` | category labels, links |
 | sunburn | `#e8766a` | warm accent |
@@ -20,7 +20,7 @@ Dark mode is supported via CSS variables in `globals.css`.
 
 **Type:** Playfair Display (headlines), Source Serif 4 (body), Inter (labels and UI).
 
-**Satire labelling:** a maroon banner on every page, a "Satire" tag and disclaimer on every article, `SatiricalArticle`
+**Satire labelling:** a satire notice in the footer and on the About page, a "Satire" tag and disclaimer on every article, `SatiricalArticle`
 structured data, "[Satire]" in feeds and meta descriptions, and an About page.
 
 **Images:** free-commercial stock (Unsplash, Pexels, Pixabay), credited on the article, or generated images in one
