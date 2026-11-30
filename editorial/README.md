@@ -5,8 +5,9 @@ what it writes. No code change is needed.
 
 | File | What it is | Status |
 | --- | --- | --- |
-| `style-guide.md` | Voice, tone, structure, length, house rules, red lines | **Not written yet.** To be agreed with Lidia. |
-| `themes.md` | Topics the agent may pitch and write about | Initial list from Lidia, not final |
+| `style-guide.md` | Voice, tone, headlines, structure, bylines, red lines, safety check | Active, agreed with Lidia 2026-11-30 |
+| `examples.md` | Five approved sample articles for calibration | Approved for tone 2026-11-30 |
+| `themes.md` | Topics the agent may pitch and write about, plus approved headline ideas | Active |
 
 The agent refuses to run while `style-guide.md` still has `status: placeholder` in its front matter, so nothing gets
 drafted against an editorial policy nobody has agreed.
