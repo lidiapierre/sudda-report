@@ -7,6 +7,4 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_LK",
   disclaimerShort: "Satire. Every story on this site is made up.",
-  disclaimerArticle:
-    "This article is satire. The events, quotes and people in it are fictional. Any resemblance to real people or real events is coincidental.",
 };
