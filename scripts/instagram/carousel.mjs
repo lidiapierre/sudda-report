@@ -202,6 +202,27 @@ function ctaSlide(spec, ctx) {
 </div>`;
 }
 
+/** Single-image post: photo on top, newsprint headline band below (the layout of The Onion's feed, in our colours). */
+function postSlide(spec, ctx) {
+  const c = spec.cover ?? {};
+  const pos = c.position ?? "50% 40%";
+  return `
+<div class="slide" style="background:${C.newsprint}">
+  <div style="position:absolute;left:0;right:0;top:0;height:800px;overflow:hidden">
+    <img src="${ctx.cover}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">
+  </div>
+  <div style="position:absolute;left:0;right:0;top:800px;height:12px;background:${C.maroon}"></div>
+  <div style="position:absolute;left:72px;right:72px;top:812px;height:410px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <div class="display fit" data-fit data-max="68" data-min="40" style="font-weight:800;line-height:1.12;max-height:330px">${inline(spec.headline)}</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:28px">
+    <div style="flex:1;height:3px;background:${C.maroon};margin-left:0"></div>
+    <img src="${ctx.logo}" style="width:330px">
+    <div style="flex:1;height:3px;background:${C.maroon}"></div>
+  </div>
+</div>`;
+}
+
 // ---------- render ----------
 
 function pageHtml(css, body) {
@@ -242,15 +263,15 @@ export async function render(spec, outDir) {
   };
   const inner = spec.slides ?? [];
   const total = inner.length + 2;
-  const bodies = [coverSlide(spec, ctx)];
-  inner.forEach((s, i) => {
+  const bodies = spec.layout === "post" ? [postSlide(spec, ctx)] : [coverSlide(spec, ctx)];
+  (spec.layout === "post" ? [] : inner).forEach((s, i) => {
     const c = { ...ctx, n: i + 2, total };
     if (s.type === "quote") bodies.push(quoteSlide(s, spec, c));
     else if (s.type === "numbers") bodies.push(numbersSlide(s, spec, c));
     else if (s.type === "text") bodies.push(textSlide(s, spec, c));
     else throw new Error(`Unknown slide type: ${s.type}`);
   });
-  bodies.push(ctaSlide(spec, ctx));
+  if (spec.layout !== "post") bodies.push(ctaSlide(spec, ctx));
 
   await mkdir(outDir, { recursive: true });
   const launchOpts = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
