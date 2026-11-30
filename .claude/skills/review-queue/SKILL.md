@@ -49,6 +49,25 @@ and set `status = 'in_review'` again. Show her the new version.
 
 **Reject:** insert a review with decision `rejected`, set `status = 'rejected'`.
 
+**Edit a live article on her feedback.** When Lidia asks for changes to an article that is already published (or
+approved), her feedback message is the approval: make the edit and keep it live. Do not send it back to the queue
+and do not ask her to approve again. Record her feedback as the review and re-stamp the approval in one statement:
+
+```sql
+with r as (
+  insert into article_reviews (article_id, reviewer_id, decision, notes)
+  values ('<article id>', '<editor id>', 'approved', $n$Edit on Lidia's feedback: <her words>$n$) returning reviewer_id
+)
+update articles set headline = $h$<new headline>$h$, dek = $d$<new dek>$d$, body_md = $b$<new body>$b$,
+  approved_by = (select reviewer_id from r), approved_at = now()
+where id = '<article id>' returning slug, status;
+```
+
+Check `status` came back `published`, then tell her it is live with the link. Make only the changes she asked for;
+if her feedback is ambiguous or would need a rewrite she did not ask for, ask first. Image swaps on a live article
+need no review row (only text edits do). This applies only to articles that were already published or approved:
+a brand-new draft still needs her explicit approval before it publishes for the first time.
+
 **Unpublish:** `update articles set status = 'archived' where id = '<id>';` (only on her instruction).
 
 The database refuses to publish anything that has no approving review from an editor, and anything with an image
