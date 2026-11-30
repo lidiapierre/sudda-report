@@ -46,4 +46,3 @@ When you write one of these, remove it from this list in the same change, or tel
 - Man On His Fourth Lesson Paddles Out At Main Point To "Test Himself," Tests Twenty Other People
 - Surf Camp Guest Pays 1,800 Euros To Be Pushed Into Whitewater By 14-Year-Old Who Learned For Free
 - Surf Camp Adds Yoga, Ice Baths And Breathwork To Fill The Six Hours A Day Nobody Is Surfing
-- Learner Blames Board, Wind, Tide, Crowd And Instructor, In That Order
