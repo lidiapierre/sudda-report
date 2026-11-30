@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { formatDate } from "@/components/ArticleCard";
 import { ArticleImage } from "@/components/ArticleImage";
+import { Engagement } from "@/components/Engagement";
+import { ShareBar } from "@/components/ShareBar";
 import { getPublishedArticle } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -82,6 +84,11 @@ export default async function ArticlePage({ params }: Props) {
       <div className="prose-article mt-8">
         <Markdown>{article.body_md}</Markdown>
       </div>
+      <div className="mt-8">
+        <p className="mb-3 font-ui text-xs font-semibold uppercase tracking-widest text-muted">Share this story</p>
+        <ShareBar title={article.headline} url={`${site.url}/articles/${article.slug}`} />
+      </div>
+      <Engagement slug={article.slug} />
     </article>
   );
 }
