@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 font-ui text-sm sm:grid-cols-[1fr_auto]">
         <div className="space-y-3">
           <Wordmark size="sm" />
-          <p className="max-w-xl text-muted">
+          <p className="max-w-xl text-xs leading-snug text-muted">
             <strong className="text-ink">{site.name} is a satire publication.</strong> Every article is fiction written for
             entertainment. Names, quotes and events are invented, and nothing here should be read as news or advice.
           </p>
