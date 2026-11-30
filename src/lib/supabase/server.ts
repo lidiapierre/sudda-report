@@ -27,13 +27,3 @@ export function createPublicClient() {
     auth: { persistSession: false },
   });
 }
-
-/**
- * Service-role client. Only for the copywriting agent's server route.
- * Bypasses RLS, but the database trigger still blocks publishing.
- */
-export function createServiceClient() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !key) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set");
-  return createPlainClient(supabaseUrl, key, { auth: { persistSession: false } });
-}

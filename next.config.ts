@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // The copywriting agent reads its style guide and themes from /editorial at runtime.
-  outputFileTracingIncludes: {
-    "/api/agent/draft": ["./editorial/**/*"],
-  },
 };
 
 export default nextConfig;
