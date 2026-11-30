@@ -3,10 +3,10 @@
 import { useState, useSyncExternalStore } from "react";
 
 const btn =
-  "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-rule bg-paper px-4 font-ui text-sm font-medium text-ink transition hover:border-maroon hover:text-maroon active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full border border-rule bg-paper px-3 sm:h-10 sm:px-4 font-ui text-sm font-medium text-ink transition hover:border-maroon hover:text-maroon active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
 
 const primary =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon px-6 font-ui text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal col-span-2 sm:col-span-1";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full bg-maroon px-6 font-ui text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal col-span-4 sm:col-span-1";
 
 const svg = { width: 18, height: 18, viewBox: "0 0 24 24", "aria-hidden": true, className: "shrink-0" } as const;
 
@@ -69,10 +69,11 @@ export function ShareBar({ title, url: base }: { title: string; url: string }) {
     setTimeout(() => setCopied(false), 2000);
   }
 
+  const lbl = (t: string) => <span className="hidden sm:inline">{t}</span>;
   const ext = { target: "_blank", rel: "noopener noreferrer", className: btn } as const;
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Share this article">
+    <div className="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap" role="group" aria-label="Share this article">
       {canNative && (
         <button
           type="button"
@@ -82,18 +83,19 @@ export function ShareBar({ title, url: base }: { title: string; url: string }) {
           {icons.share} Share
         </button>
       )}
-      <a {...ext} href={`https://wa.me/?text=${text}%20${encodeURIComponent(url(base, "whatsapp"))}`}>
-        {icons.whatsapp} WhatsApp
+      <a {...ext} aria-label="Share on WhatsApp" title="WhatsApp" href={`https://wa.me/?text=${text}%20${encodeURIComponent(url(base, "whatsapp"))}`}>
+        {icons.whatsapp} {lbl("WhatsApp")}
       </a>
-      <a {...ext} href={`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(url(base, "x"))}`}>
-        {icons.x} X
+      <a {...ext} aria-label="Share on X" title="X" href={`https://twitter.com/intent/tweet?text=${text}&url=${encodeURIComponent(url(base, "x"))}`}>
+        {icons.x} {lbl("X")}
       </a>
-      <a {...ext} href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(base, "facebook"))}`}>
-        {icons.facebook} Facebook
+      <a {...ext} aria-label="Share on Facebook" title="Facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url(base, "facebook"))}`}>
+        {icons.facebook} {lbl("Facebook")}
       </a>
-      <button type="button" className={btn} onClick={copy} aria-live="polite">
-        {copied ? icons.check : icons.link} {copied ? "Copied" : "Copy link"}
+      <button type="button" className={`${btn} ${copied ? "border-teal text-teal" : ""}`} onClick={copy} aria-label="Copy link" title="Copy link">
+        {copied ? icons.check : icons.link} {lbl(copied ? "Copied" : "Copy link")}
       </button>
+      <span className="sr-only" role="status">{copied ? "Link copied" : ""}</span>
     </div>
   );
 }
