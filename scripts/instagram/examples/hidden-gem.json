@@ -1,0 +1,56 @@
+{
+  "slug": "content-creator-discovers-hidden-gem-m3x8",
+  "kicker": "Influencers",
+  "headline": "Content Creator Discovers Hidden Gem Previously Discovered By 40,000 Other Content Creators",
+  "byline": "Priya Nadarajah",
+  "cover": {
+    "url": "https://images.unsplash.com/photo-1795452280599-11c3e1905ea4?auto=format&fit=crop&w=1600&q=80",
+    "position": "50% 30%",
+    "credit": "Zoshua Colah",
+    "source": "unsplash",
+    "license": "Unsplash License"
+  },
+  "slides": [
+    {
+      "type": "quote",
+      "label": "Mirissa",
+      "quote": "Honestly, I almost don't want to share it.",
+      "who": "Jess Thornton, 29, content creator",
+      "context": "Said while standing fourth in a queue of 31 people waiting to be photographed under the same tree."
+    },
+    {
+      "type": "quote",
+      "theme": "maroon",
+      "label": "Meanwhile, at the top of the path",
+      "quote": "Every morning they come to discover it. By nine o'clock it is discovered maybe two hundred times. Nobody has discovered me yet.",
+      "who": "Nuwan Dissanayake, king coconut seller since 2016"
+    },
+    {
+      "type": "numbers",
+      "title": "The secret spot, by the numbers",
+      "items": [
+        {
+          "n": "40,000",
+          "label": "Instagram tags on the hidden gem"
+        },
+        {
+          "n": "90 sec",
+          "label": "per visitor under the most photographed palm"
+        },
+        {
+          "n": "11 days",
+          "label": "from first reel to first queue. \"Then a car park.\""
+        },
+        {
+          "n": "3,000",
+          "label": "of the 4,100 comments under *Not sharing the location* name the location"
+        }
+      ],
+      "label": "Mirissa"
+    }
+  ],
+  "cta": {
+    "line": "Follow for more news from the south coast. Share it with the friend who found it first."
+  },
+  "caption": "A content creator has stumbled upon a secret spot in Mirissa. She was fourth in the queue.\n\nFull story at the link in bio. We are not sharing the location.\n\nCover photo: Zoshua Colah via Unsplash\n\n#satire #srilanka #mirissa #srilankatravel #weligama #ahangama #digitalnomad #expatlife #influencers"
+}
