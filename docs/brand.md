@@ -1,11 +1,16 @@
-# Brand direction (v0, easy to change)
+# Brand direction (v1)
 
-**Name styling:** "The *Sudda* Report". "Sudda" (Sinhala for a white/foreign person, the site's affectionate-ironic
-insider word) is set in italic maroon Playfair Display; "Report" in upright black. Small tracked-out "THE" above.
-Broadsheet masthead with a double rule, so it reads like an old-school newspaper that has clearly had too much sun.
+**Logo (chosen by Lidia, 2026-11-30): "The red box".** A solid maroon block with "The *Sudda* Report" in
+newsprint white Playfair Display ("Sudda", Sinhala for a white/foreign person, in italic), closed by a saffron full
+stop that is also a setting sun. A serious, recognisable news block; the wink is the sunset full stop.
+The box keeps its maroon in dark mode too.
+- `public/brand/logo-horizontal.svg`: one-line box, used in the masthead and footer.
+- `public/brand/logo-stacked.svg`: three-line box for square spaces and the social share image.
+- `public/brand/mark.svg` and `src/app/icon.svg`: the "S." tile for favicon, app icon and social avatars.
+- The type in these SVGs is outlined to paths, so they render the same everywhere. Clear space around the box:
+  at least the height of the saffron dot.
 
-**Logo concept:** a sun wearing tourist sunglasses (`public/brand/mark.svg`, `src/components/Logo.tsx`). It is the
-tourist's gaze as the island's sun, and works at favicon size.
+**Tagline (chosen by Lidia, 2026-11-30):** "Independent journalism on a tourist visa." (`src/lib/site.ts`).
 
 **Colours**
 | Token | Hex | Use |
@@ -13,7 +18,7 @@ tourist's gaze as the island's sun, and works at favicon size.
 | newsprint | `#fbf7ef` | page background |
 | ink | `#1b1715` | text |
 | maroon | `#7a1f2b` | masthead accent, satire tag, links on hover |
-| saffron | `#e8a33d` | sun, highlights |
+| saffron | `#e8a33d` | the full-stop sun, highlights |
 | teal | `#0f6b6b` | category labels, links |
 | sunburn | `#e8766a` | warm accent |
 Dark mode is supported via CSS variables in `globals.css`.

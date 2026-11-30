@@ -1,8 +1,7 @@
 export const site = {
   name: "The Sudda Report",
   shortName: "Sudda Report",
-  // Placeholder tagline. Swap once the editorial voice is agreed.
-  tagline: "News from Sri Lanka, lightly sunburnt.",
+  tagline: "Independent journalism on a tourist visa.",
   description:
     "The Sudda Report is a satirical news site about life in Sri Lanka for expats, digital nomads and tourists. Everything here is made up.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
