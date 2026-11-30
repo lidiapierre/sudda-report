@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { formatDate } from "@/components/ArticleCard";
 import { ArticleImage } from "@/components/ArticleImage";
-import { ArticleDisclaimer, SatireLabel } from "@/components/SatireBanner";
+import { SatireLabel } from "@/components/SatireBanner";
 import { getPublishedArticle } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -84,7 +84,6 @@ export default async function ArticlePage({ params }: Props) {
       <div className="prose-article mt-8">
         <Markdown>{article.body_md}</Markdown>
       </div>
-      <ArticleDisclaimer />
     </article>
   );
 }
