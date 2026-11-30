@@ -13,3 +13,10 @@ The agent refuses to run while `style-guide.md` still has `status: placeholder` 
 drafted against an editorial policy nobody has agreed.
 
 Every draft still lands in the review queue at `/admin`. Nothing publishes without an editor's approval.
+
+## Daily article flow (Lidia, 2026-11-30)
+
+1. Claude proposes 5 headlines; Lidia picks one.
+2. Claude writes the article (Opus 5.5); Lidia says if it looks good or asks for edits.
+3. Claude finds 3 free-licence, genuinely Sri Lankan cover photos (no identifiable people); Lidia picks one.
+4. Her photo pick is the approval: Claude publishes. Details in `.claude/skills/write-article/SKILL.md`.
