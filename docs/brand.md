@@ -1,6 +1,6 @@
 # Brand direction (v1)
 
-**Logo (chosen by Lidia, 2026-11-30): "The red box".** A solid maroon block with "The *Sudda* Report" in
+**Logo (shortened by Lidia, 2026-11-30): "The red box".** A solid maroon block with "The *Sudda* Report" in
 newsprint white Playfair Display ("Sudda", Sinhala for a white/foreign person, in italic), closed by a saffron full
 stop that is also a setting sun. A serious, recognisable news block; the wink is the sunset full stop.
 The box keeps its maroon in dark mode too.
@@ -10,7 +10,7 @@ The box keeps its maroon in dark mode too.
 - The type in these SVGs is outlined to paths, so they render the same everywhere. Clear space around the box:
   at least the height of the saffron dot.
 
-**Tagline (chosen by Lidia, 2026-11-30):** "Independent journalism on a tourist visa." (`src/lib/site.ts`).
+**Tagline (shortened by Lidia, 2026-11-30):** "Independent journalism" (`src/lib/site.ts`).
 
 **Colours**
 | Token | Hex | Use |

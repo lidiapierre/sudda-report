@@ -1,7 +1,7 @@
 export const site = {
   name: "The Sudda Report",
   shortName: "Sudda Report",
-  tagline: "Independent journalism on a tourist visa.",
+  tagline: "Independent journalism",
   description:
     "The Sudda Report is a satirical news site about life in Sri Lanka for expats, digital nomads and tourists. Everything here is made up.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
