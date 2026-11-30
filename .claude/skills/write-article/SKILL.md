@@ -16,7 +16,7 @@ another model.
 
 1. Read `editorial/style-guide.md`. If its front matter says `status: placeholder`, **stop**: the editorial policy
    has not been agreed yet. Tell the user and write nothing.
-2. Read `editorial/themes.md` and pick a theme (or use the one you were given). Follow the style guide for voice,
+2. Read `editorial/examples.md` for calibration, then `editorial/themes.md`, and pick a theme (or use the one you were given). Follow the style guide for voice,
    targets and red lines. Never invent policy that the style guide does not contain.
 3. Write one article: headline, one-sentence standfirst (dek), Markdown body (no headline inside it, no
    disclaimer; the site adds one), category, 2 to 6 lowercase tags, a short slug (lowercase words and hyphens), and
@@ -32,11 +32,11 @@ with run as (
           '{"theme": "<theme>"}'::jsonb, 'succeeded', now())
   returning id
 )
-insert into articles (slug, headline, dek, body_md, category_id, tags, image_brief, status, generation_run_id)
+insert into articles (slug, headline, dek, body_md, category_id, tags, byline, image_brief, status, generation_run_id)
 select $slug$<slug>-<4 random chars>$slug$,
        $h$<headline>$h$, $d$<dek>$d$, $b$<body markdown>$b$,
        (select id from categories where slug = '<category slug>'),
-       array['<tag1>','<tag2>'], $i$<image brief>$i$, 'in_review', run.id
+       array['<tag1>','<tag2>'], $by$<byline from the style guide>$by$, $i$<image brief>$i$, 'in_review', run.id
 from run
 returning id, slug;
 ```
