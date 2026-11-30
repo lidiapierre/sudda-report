@@ -1,6 +1,6 @@
 # Instagram carousel generator
 
-Turns a published article into an Instagram-ready carousel: 1080x1350 (4:5) JPEGs, each well under 8 MB, plus a caption.
+Turns a published article into an Instagram post (single image, `"layout": "post"`, the default recommendation) or carousel: 1080x1350 (4:5) JPEGs, each well under 8 MB, plus a caption.
 
 ```
 node scripts/instagram/carousel.mjs scripts/instagram/examples/hidden-gem.json [outDir]
