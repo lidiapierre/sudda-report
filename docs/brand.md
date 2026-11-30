@@ -25,7 +25,7 @@ Dark mode is supported via CSS variables in `globals.css`.
 
 **Type:** Playfair Display (headlines), Source Serif 4 (body), Inter (labels and UI).
 
-**Satire labelling:** a satire notice in the footer and on the About page, a "Satire" tag on every article, `SatiricalArticle`
+**Satire labelling:** a satire notice in the footer and on the About page, `SatiricalArticle`
 structured data, "[Satire]" in feeds and meta descriptions, and an About page.
 
 **Images:** free-commercial stock (Unsplash, Pexels, Pixabay), credited on the article, or generated images in one

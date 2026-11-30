@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { formatDate } from "@/components/ArticleCard";
 import { ArticleImage } from "@/components/ArticleImage";
-import { SatireLabel } from "@/components/SatireBanner";
 import { getPublishedArticle } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -63,7 +62,6 @@ export default async function ArticlePage({ params }: Props) {
     <article className="mx-auto max-w-3xl">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mb-3 flex items-center gap-3">
-        <SatireLabel />
         {article.category && (
           <Link
             href={`/category/${article.category.slug}`}
