@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
@@ -5,7 +7,9 @@ export const alt = `${site.name}: satirical news from Sri Lanka`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const logo = await readFile(join(process.cwd(), "public/brand/logo-stacked.svg"));
+  const logoSrc = `data:image/svg+xml;base64,${logo.toString("base64")}`;
   return new ImageResponse(
     (
       <div
@@ -21,12 +25,9 @@ export default function OpengraphImage() {
           borderTop: "24px solid #7a1f2b",
         }}
       >
-        <div style={{ width: 140, height: 140, borderRadius: 70, background: "#e8a33d", display: "flex" }} />
-        <div style={{ fontSize: 28, letterSpacing: 12, marginTop: 28 }}>THE</div>
-        <div style={{ fontSize: 110, fontWeight: 800, display: "flex" }}>
-          <span style={{ color: "#7a1f2b", fontStyle: "italic" }}>Sudda</span>&nbsp;Report
-        </div>
-        <div style={{ fontSize: 30, color: "#5f564f", marginTop: 12 }}>Satire. Every story is made up.</div>
+        <img src={logoSrc} width={399} height={324} alt="" />
+        <div style={{ fontSize: 36, color: "#5f564f", marginTop: 32, fontStyle: "italic" }}>{site.tagline}</div>
+        <div style={{ fontSize: 22, color: "#7a1f2b", marginTop: 14, letterSpacing: 4 }}>SATIRE · EVERY STORY IS MADE UP</div>
       </div>
     ),
     size,
