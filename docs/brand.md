@@ -10,7 +10,7 @@ The box keeps its maroon in dark mode too.
 - The type in these SVGs is outlined to paths, so they render the same everywhere. Clear space around the box:
   at least the height of the saffron dot.
 
-**Tagline:** "News from Sri Lanka, lightly sunburnt." (`src/lib/site.ts`).
+**Tagline (chosen by Lidia, 2026-11-30):** "Independent journalism on a tourist visa." (`src/lib/site.ts`).
 
 **Colours**
 | Token | Hex | Use |
