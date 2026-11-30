@@ -41,6 +41,6 @@ from run
 returning id, slug;
 ```
 
-6. Reply with the headline, dek, and the admin link `<site>/admin/articles/<id>`. Never set a status other than
+6. Reply with the headline, dek, and the article id, and tell the user it is waiting in the review queue (the `review-queue` skill). Never set a status other than
    `in_review`. Never write to `approved_by`, `approved_at` or `published_at`; the database refuses to publish
    anything without an editor's approval.

@@ -2,22 +2,22 @@
 
 Satirical news about Sri Lanka for expats and tourists. Next.js 16 (App Router), Supabase, deployed on Vercel.
 
-**Rule one: nothing publishes without an editor's approval.** Drafts (from the copywriting agent or by hand) go
-into a review queue. Only a signed-in editor can approve them, and a database trigger refuses to publish any
-article that lacks an approving review, so a bug can't bypass it.
+**Rule one: nothing publishes without the editor's approval.** Drafts go into a review queue, the editor reviews
+them in conversation with Claude, and a database trigger refuses to publish any article that lacks an approving
+review from an editor, so a bug can't bypass it.
 
 ## How it fits together
 
 ```
 copywriting agent (Claude session, Opus 5.5) --> articles (status: in_review)
                                               |
-                       /admin review queue (editor approves / requests changes / rejects)
+             review in Claude (editor approves / requests changes / rejects)
                                               |
                               published --> public site (ISR, sitemap, RSS)
 ```
 
 - `src/app/(site)`: public pages (home, article, category, about), plus `sitemap`, `robots`, `feed.xml`, OG image
-- `src/app/admin`: review queue, article review page, edit, image attach, magic-link sign-in
+- `.claude/skills/review-queue`: how Claude runs the review with the editor, in chat
 - `.claude/skills/write-article`: the copywriting agent's instructions. Voice and themes live in `editorial/`, not in code
 - `src/lib/ai/models.ts`: model policy (Opus 5.5 for the copywriter, Sonnet 5.5 for everything else)
 - `supabase/migrations`: schema, approval trigger, row level security
@@ -37,10 +37,9 @@ npm run dev
 
 1. Create a Supabase project. Run `supabase/migrations/*.sql`, then `supabase/seed.sql` (SQL editor or `supabase db push`).
 2. Put the URL and anon key in `.env.local` (and in Vercel).
-3. Auth > URL configuration: add `<site url>/admin/auth/callback` as a redirect URL.
-4. Create your user (Auth > Users > invite by email), then make them an editor:
-   `insert into editors (user_id, email) select id, email from auth.users where email = 'you@example.com';`
-5. Sign in at `/admin/login`.
+3. Add the editor: `insert into editors (email) values ('you@example.com');`
+
+Review is done in Claude, so there is no web login.
 
 ## Copywriting agent
 
