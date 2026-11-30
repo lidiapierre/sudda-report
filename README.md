@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Sudda Report
 
-## Getting Started
+Satirical news about Sri Lanka for expats and tourists. Next.js 16 (App Router), Supabase, deployed on Vercel.
 
-First, run the development server:
+**Rule one: nothing publishes without an editor's approval.** Drafts (from the copywriting agent or by hand) go
+into a review queue. Only a signed-in editor can approve them, and a database trigger refuses to publish any
+article that lacks an approving review, so a bug can't bypass it.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How it fits together
+
+```
+copywriting agent (Claude Opus 5.5) --> articles (status: in_review)
+                                              |
+                       /admin review queue (editor approves / requests changes / rejects)
+                                              |
+                              published --> public site (ISR, sitemap, RSS)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- `src/app/(site)`: public pages (home, article, category, about), plus `sitemap`, `robots`, `feed.xml`, OG image
+- `src/app/admin`: review queue, article review page, edit, image attach, magic-link sign-in
+- `src/app/api/agent/draft`: protected endpoint that asks the agent for one draft
+- `src/lib/agent`: the copywriting agent. Voice and themes live in `editorial/`, not in code
+- `src/lib/ai/models.ts`: model policy (Opus 5.5 for the copywriter, Sonnet 5.5 for everything else)
+- `supabase/migrations`: schema, approval trigger, row level security
+- `docs/brand.md`: brand direction
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Without Supabase env vars the public site shows five clearly-marked sample articles, so you can run it immediately.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Run locally
 
-## Learn More
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Set up Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a Supabase project. Run `supabase/migrations/*.sql`, then `supabase/seed.sql` (SQL editor or `supabase db push`).
+2. Put the URL, anon key and service-role key in `.env.local` (and in Vercel).
+3. Auth > URL configuration: add `<site url>/admin/auth/callback` as a redirect URL.
+4. Create your user (Auth > Users > invite by email), then make them an editor:
+   `insert into editors (user_id, email) select id, email from auth.users where email = 'you@example.com';`
+5. Sign in at `/admin/login`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Copywriting agent
 
-## Deploy on Vercel
+`POST /api/agent/draft` with `Authorization: Bearer $AGENT_TRIGGER_SECRET` and an optional JSON brief
+(`{ "idea", "theme", "categorySlug", "notes" }`) writes one draft into the review queue.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+It refuses to run (HTTP 409) until `editorial/style-guide.md` is switched from `status: placeholder` to
+`status: active`. The style guide is still to be agreed, so no editorial policy is baked into the code.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+Import the repo into Vercel, add the env vars from `.env.example`, set `NEXT_PUBLIC_SITE_URL` to the real domain.
+
+## Not built yet
+
+Scheduled drafting, image search and generation, newsletter, comments, analytics, and a custom domain.
