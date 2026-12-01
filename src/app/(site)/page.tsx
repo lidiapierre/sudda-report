@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageSocial } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { ArticleCard } from "@/components/ArticleCard";
 import { getLatestArticles } from "@/lib/content";
 import { homeJsonLd, jsonLdString } from "@/lib/jsonld";
