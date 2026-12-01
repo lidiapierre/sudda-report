@@ -1,6 +1,6 @@
 import { ArticleCard } from "@/components/ArticleCard";
 import { getLatestArticles } from "@/lib/content";
-import { site } from "@/lib/site";
+import { homeJsonLd, jsonLdString } from "@/lib/jsonld";
 
 export const revalidate = 300;
 
@@ -13,17 +13,11 @@ export default async function Home() {
   const sidebar = rest.slice(0, 4);
   const grid = rest.slice(4, 10);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: site.name,
-    url: site.url,
-    description: site.description,
-  };
+  const jsonLd = homeJsonLd();
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
         <ArticleCard article={lead} variant="lead" />
         <aside aria-label="More headlines">

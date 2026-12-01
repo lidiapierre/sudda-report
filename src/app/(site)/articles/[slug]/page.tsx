@@ -7,6 +7,7 @@ import { ArticleImage } from "@/components/ArticleImage";
 import { Engagement } from "@/components/Engagement";
 import { ShareBar } from "@/components/ShareBar";
 import { getPublishedArticle } from "@/lib/content";
+import { articleJsonLd, jsonLdString } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
@@ -46,24 +47,11 @@ export default async function ArticlePage({ params }: Props) {
   const article = await getPublishedArticle(slug);
   if (!article) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SatiricalArticle",
-    headline: article.headline,
-    description: article.dek ?? undefined,
-    datePublished: article.published_at,
-    dateModified: article.updated_at,
-    articleSection: article.category?.name,
-    keywords: article.tags.join(", "),
-    image: article.image?.url,
-    author: { "@type": "Organization", name: site.name },
-    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/mark.svg` } },
-    mainEntityOfPage: `${site.url}/articles/${article.slug}`,
-  };
+  const jsonLd = articleJsonLd(article);
 
   return (
     <article className="mx-auto max-w-3xl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className="mb-3 flex items-center gap-3">
         {article.category && (
           <Link
