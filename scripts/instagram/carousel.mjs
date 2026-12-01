@@ -203,7 +203,7 @@ function ctaSlide(spec, ctx) {
 }
 
 /** Date + site, set small. */
-const SITE = "suddareport.com";
+const SITE = "thesuddareport.com";
 const dateLine = (spec) => esc(spec.date ?? "");
 
 /**

@@ -62,7 +62,7 @@ where id = '<article id>' returning slug, status;
 ```
 
    Apply any final tweaks or caption/image feedback from her reply first. Then give her the link
-   `https://sudda-report.vercel.app/articles/<slug>` (live within about 5 minutes) and go to step 5.
+   `https://thesuddareport.com/articles/<slug>` (live within about 5 minutes) and go to step 5.
    Her pick counts as approval for both the site and Instagram: do not ask again.
 
 5. **Post to Instagram (@thesuddareport).** Only after the article is live on the site (check the article page
