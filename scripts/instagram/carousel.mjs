@@ -202,23 +202,81 @@ function ctaSlide(spec, ctx) {
 </div>`;
 }
 
-/** Single-image post: photo on top, newsprint headline band below (the layout of The Onion's feed, in our colours). */
+/** Date + site, set small. */
+const SITE = "suddareport.com";
+const dateLine = (spec) => esc(spec.date ?? "");
+
+/**
+ * Single-image post. spec.style: "band" (photo on top, newsprint headline band, default),
+ * "gradient" (full-bleed photo, dark gradient, white headline) or "maroon" (full-bleed photo, brand-maroon gradient).
+ */
 function postSlide(spec, ctx) {
   const c = spec.cover ?? {};
   const pos = c.position ?? "50% 40%";
-  return `
+  const style = spec.style ?? "band";
+  if (style === "band") {
+    return `
 <div class="slide" style="background:${C.newsprint}">
   <div style="position:absolute;left:0;right:0;top:0;height:800px;overflow:hidden">
     <img src="${ctx.cover}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">
   </div>
   <div style="position:absolute;left:0;right:0;top:800px;height:12px;background:${C.maroon}"></div>
-  <div style="position:absolute;left:72px;right:72px;top:812px;height:410px;display:flex;flex-direction:column;justify-content:center;text-align:center">
-    <div class="display fit" data-fit data-max="68" data-min="40" style="font-weight:800;line-height:1.12;max-height:330px">${inline(spec.headline)}</div>
+  <div class="ui" style="position:absolute;left:72px;right:72px;top:838px;display:flex;justify-content:space-between;font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:${C.muted}">
+    <span>${esc(spec.kicker ?? "")}</span><span>${dateLine(spec)}</span>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:28px">
-    <div style="flex:1;height:3px;background:${C.maroon};margin-left:0"></div>
+  <div style="position:absolute;left:72px;right:72px;top:880px;height:310px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <div class="display fit" data-fit data-max="64" data-min="40" style="font-weight:800;line-height:1.12;max-height:300px">${inline(spec.headline)}</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:78px;display:flex;justify-content:center;align-items:center;gap:28px">
+    <div style="flex:1;height:3px;background:${C.maroon}"></div>
     <img src="${ctx.logo}" style="width:330px">
     <div style="flex:1;height:3px;background:${C.maroon}"></div>
+  </div>
+  <div class="ui" style="position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:20px;font-weight:600;letter-spacing:.12em;color:${C.muted}">${SITE}</div>
+</div>`;
+  }
+  if (style.startsWith("news")) {
+    // Newswire-style: photo fading into a solid brand band, logo pill on the seam, date pill, headline, footer strip.
+    const band = style === "news-ink" ? "#1b1715" : style === "news-teal" ? C.teal : C.maroon;
+    return `
+<div class="slide" style="background:${band}">
+  <div style="position:absolute;left:0;right:0;top:0;height:800px;overflow:hidden">
+    <img src="${ctx.cover}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">
+  </div>
+  <div style="position:absolute;left:0;right:0;top:470px;height:340px;background:linear-gradient(180deg,${band}00 0%,${band}99 55%,${band} 100%)"></div>
+  <div style="position:absolute;left:0;right:0;top:746px;display:flex;justify-content:center;align-items:center;gap:28px">
+    <div style="flex:1;height:3px;background:${C.maroon}"></div>
+    <img src="${ctx.logo}" style="width:340px;display:block">
+    <div style="flex:1;height:3px;background:${C.maroon}"></div>
+  </div>
+  <div class="ui" style="position:absolute;left:0;right:0;top:818px;display:flex;justify-content:center">
+    <span style="border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 20px;font-size:17px;font-weight:600;letter-spacing:.1em;color:#fff">${dateLine(spec)}</span>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:872px;height:330px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+    <div class="display fit" data-fit data-max="62" data-min="38" style="font-weight:800;line-height:1.12;color:#fff;max-height:290px">${inline(spec.headline)}</div>
+  </div>
+  <div style="position:absolute;left:70px;right:70px;top:1222px;height:2px;background:rgba(255,255,255,.35)"></div>
+  <div class="ui" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:${C.newsprint};display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:500;color:${C.ink}">Read the full story at&nbsp;<strong style="font-weight:700;color:${C.maroon}">${SITE}</strong></div>
+</div>`;
+  }
+  const maroon = style === "maroon";
+  const grad = maroon
+    ? "linear-gradient(180deg,rgba(122,31,43,0) 0%,rgba(122,31,43,0) 34%,rgba(122,31,43,.82) 58%,rgba(96,22,34,.97) 100%)"
+    : "linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 64%,rgba(0,0,0,.94) 100%)";
+  return `
+<div class="slide" style="background:${C.ink}">
+  <img src="${ctx.cover}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${pos}">
+  <div style="position:absolute;inset:0;background:${grad}"></div>
+  <div class="ui" style="position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)">
+    <span>${esc(spec.kicker ?? "")}</span><span>${dateLine(spec)}</span>
+  </div>
+  <div style="position:absolute;left:64px;right:64px;bottom:150px">
+    <div style="width:96px;height:8px;background:${C.saffron};margin-bottom:30px"></div>
+    <div class="display fit" data-fit data-max="68" data-min="40" style="font-weight:800;line-height:1.1;color:#fff;max-height:400px;text-shadow:0 2px 18px rgba(0,0,0,.35)">${inline(spec.headline)}</div>
+  </div>
+  <div style="position:absolute;left:64px;right:64px;bottom:50px;display:flex;justify-content:space-between;align-items:center">
+    <img src="${ctx.logo}" style="width:290px">
+    <span class="ui" style="font-size:22px;font-weight:600;letter-spacing:.12em;color:rgba(255,255,255,.85)">${SITE}</span>
   </div>
 </div>`;
 }
