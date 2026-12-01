@@ -10,7 +10,7 @@ The box keeps its maroon in dark mode too.
 - The type in these SVGs is outlined to paths, so they render the same everywhere. Clear space around the box:
   at least the height of the saffron dot.
 
-**Tagline (shortened by Lidia, 2026-11-30):** "Independent journalism" (`src/lib/site.ts`).
+**Tagline (updated by Lidia, 2026-12-01):** "Independent journalism for people who read" (`src/lib/site.ts`).
 
 **Colours**
 | Token | Hex | Use |

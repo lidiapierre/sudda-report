@@ -7,7 +7,7 @@ const rawUrl =
 export const site = {
   name: "The Sudda Report",
   shortName: "Sudda Report",
-  tagline: "Independent journalism",
+  tagline: "Independent journalism for people who read",
   description:
     "The Sudda Report is a satirical news site about life in Sri Lanka for expats, digital nomads and tourists. Everything here is made up.",
   url: rawUrl.replace(/\/+$/, ""),

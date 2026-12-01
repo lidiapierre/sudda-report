@@ -20,7 +20,9 @@ export async function Masthead() {
           <Wordmark />
         </Link>
         <p className="font-ui text-xs text-muted">
-          {today} · <span className="italic">{site.tagline}</span>
+          {today}
+          <span className="hidden sm:inline"> · </span>
+          <span className="block italic sm:inline">{site.tagline}</span>
         </p>
       </div>
       <nav aria-label="Sections" className="border-t border-rule">
