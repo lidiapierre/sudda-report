@@ -5,7 +5,8 @@ description: Turn a published Sudda Report article into an Instagram carousel (s
 
 # Instagram carousel for an article
 
-Never post anything. This skill only produces the images and caption for Lidia to review.
+Posting is only done from step 5 of `write-article`, where Lidia's "publish" (her cover pick) is the approval for the
+site and Instagram. Outside that flow, only produce the images and caption for Lidia to review; never post.
 
 1. Fetch the article (Supabase connector, project `jtnqttygegxvhvovbrpj`):
    `select a.slug, a.headline, a.byline, a.body_md, c.name category, i.url, i.credit, i.source, i.license
@@ -23,3 +24,22 @@ Never post anything. This skill only produces the images and caption for Lidia t
    Never frame Sri Lanka as "a Buddhist country"; keep nationality and age out of the hook if both are in the headline.
 4. Run `node scripts/instagram/carousel.mjs <spec> /mnt/project-files/instagram/<slug>` and look at every slide
    (check overflow warnings, text safe from edges, headline readable). Show Lidia the slides and caption in the thread.
+
+## Publish (single image, used by `write-article` step 5)
+
+Default format is one image, charcoal layout (`"layout": "post"`, `"style": "news-ink"`, see
+`scripts/instagram/examples/land-post.json`).
+
+1. Spec: `kicker` = the article's real category name, `date` = publish date like "December 1, 2026" (date pill under
+   the logo), the cover from the article's image, `headline` as published.
+2. Caption: a longer news-style summary of the article in deadpan Sudda voice (a few short paragraphs, facts and
+   best lines, no invented facts). No hashtags, no photo credit, no "link in bio". The last line is exactly
+   `Read the full story at suddareport.com`.
+3. Generate the JPEG and look at it (overflow warnings, readable headline). Apply any image/caption feedback from
+   Lidia's reply.
+4. Post with the `instagram-post` Supabase function: insert a row in `public.instagram_posts` (status 'approved',
+   `image_sha256` of the JPEG, caption), then
+   `curl -X POST "https://jtnqttygegxvhvovbrpj.supabase.co/functions/v1/instagram-post?id=<row id>" --data-binary @<jpg>`
+   with the publishable key as bearer (Supabase connector `get_publishable_keys`). Optionally `?check=1` (GET)
+   first to verify the token. Her publish pick is the approval; no second ask.
+5. On success give her the post. On failure report the error and stop, no blind retries.

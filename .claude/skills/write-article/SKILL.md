@@ -1,6 +1,6 @@
 ---
 name: write-article
-description: Run the Sudda Report daily article flow with the editor: 5 headlines, she picks, write it, 3 cover photos, she picks, publish. Use when asked to draft, write or generate a Sudda Report article, or by the daily draft task.
+description: Run the Sudda Report daily article flow with the editor: 5 headlines, she picks, write it, 3 cover photos, she picks, publish to the site and Instagram. Use when asked to draft, write or generate a Sudda Report article, or by the daily draft task.
 ---
 
 # Write a Sudda Report article
@@ -38,9 +38,12 @@ pick. If she gives feedback at any step, apply it and show the step again.
    - genuinely Sri Lankan look (places, tuk-tuks, village dogs, coastline), details matching the story;
    - subject clearly visible; no identifiable people, no readable phone numbers or real business names.
    The cloud container usually can't reach stock sites; use the built-in browser on her computer if available.
-   Show each option as an image or link with photographer credit and source page, numbered 1 to 3. Stop and wait.
+   Show each option as an image or link with photographer credit and source page, numbered 1 to 3. Also tell her
+   that on publish the article goes live on the site AND is posted to @thesuddareport: the Instagram image (charcoal
+   layout) and caption are generated from the article, and she can give caption or image feedback in her reply.
+   Stop and wait.
 
-4. **Publish on her pick.** When she picks a photo, that pick is her approval of the article and the photo:
+4. **Publish on her pick ("publish" = website + Instagram).** When she picks a photo, that pick is her approval of the article and the photo:
    insert the image, attach it, record her approval and publish in one go:
 
 ```sql
@@ -58,7 +61,14 @@ update articles set image_id = (select id from img), status = 'published',
 where id = '<article id>' returning slug, status;
 ```
 
-   Then give her the link `https://sudda-report.vercel.app/articles/<slug>` (live within about 5 minutes).
+   Apply any final tweaks or caption/image feedback from her reply first. Then give her the link
+   `https://sudda-report.vercel.app/articles/<slug>` (live within about 5 minutes) and go to step 5.
+   Her pick counts as approval for both the site and Instagram: do not ask again.
+
+5. **Post to Instagram (@thesuddareport).** Only after the article is live on the site (check the article page
+   returns 200 first; wait and re-check if not). Follow the `instagram-carousel` skill's "Publish" section.
+   If any part of this step fails, report it clearly to Lidia (what failed, the error) and stop. Do not retry
+   blindly and do not post twice; the article stays live regardless.
 
 ## Filing the draft (step 2)
 
