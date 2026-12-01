@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleCard } from "@/components/ArticleCard";
+import { pageSocial } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { getCategory, getLatestArticles } from "@/lib/content";
 
 export const revalidate = 300;
@@ -18,8 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return {};
   return {
     title: category.name,
-    description: category.description ?? undefined,
+    description: category.description ?? site.description,
     alternates: { canonical: `/category/${category.slug}` },
+    ...pageSocial({
+      title: `${category.name} · ${site.name}`,
+      description: category.description ?? site.description,
+      path: `/category/${category.slug}`,
+    }),
   };
 }
 

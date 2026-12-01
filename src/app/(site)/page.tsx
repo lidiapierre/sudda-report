@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { ArticleCard } from "@/components/ArticleCard";
 import { getLatestArticles } from "@/lib/content";
 import { homeJsonLd, jsonLdString } from "@/lib/jsonld";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  ...pageSocial({ title: `${site.name} · Satirical news from Sri Lanka`, description: site.description, path: "/" }),
+};
 
 export default async function Home() {
   const articles = await getLatestArticles({ limit: 11 });
