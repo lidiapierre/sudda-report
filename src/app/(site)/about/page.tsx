@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About & satire disclaimer",
   description: `${site.name} is a satire site. Every story is made up.`,
   alternates: { canonical: "/about" },
+  ...pageSocial({
+    title: `About · ${site.name}`,
+    description: `${site.name} is a satire site. Every story is made up.`,
+    path: "/about",
+  }),
 };
 
 export default function AboutPage() {

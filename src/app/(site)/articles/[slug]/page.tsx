@@ -8,6 +8,7 @@ import { Engagement } from "@/components/Engagement";
 import { ShareBar } from "@/components/ShareBar";
 import { getPublishedArticle } from "@/lib/content";
 import { articleJsonLd, jsonLdString } from "@/lib/jsonld";
+import { pageSocial } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const revalidate = 300;
@@ -25,20 +26,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   const title = article.seo_title ?? article.headline;
   const description = article.seo_description ?? article.dek ?? site.description;
+  const full = `Satire: ${description}`;
   return {
     title,
-    description: `Satire: ${description}`,
+    description: full,
     alternates: { canonical: `/articles/${article.slug}` },
-    twitter: { card: "summary_large_image", title, description: `Satire: ${description}`, images: article.image ? [article.image.url] : undefined },
-    openGraph: {
-      type: "article",
+    ...pageSocial({
       title,
-      description: `Satire: ${description}`,
-      publishedTime: article.published_at ?? undefined,
-      section: article.category?.name,
-      tags: article.tags,
-      images: article.image ? [{ url: article.image.url, alt: article.image.alt }] : undefined,
-    },
+      description: full,
+      path: `/articles/${article.slug}`,
+      type: "article",
+      image: article.image,
+      article: {
+        publishedTime: article.published_at ?? undefined,
+        modifiedTime: article.updated_at ?? undefined,
+        section: article.category?.name,
+        tags: article.tags,
+      },
+    }),
   };
 }
 
