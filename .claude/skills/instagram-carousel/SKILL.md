@@ -34,7 +34,7 @@ Default format is one image, charcoal layout (`"layout": "post"`, `"style": "new
    the logo), the cover from the article's image, `headline` as published.
 2. Caption: a longer news-style summary of the article in deadpan Sudda voice (a few short paragraphs, facts and
    best lines, no invented facts). No hashtags, no photo credit, no "link in bio". The last line is exactly
-   `Read the full story at suddareport.com`.
+   `Read the full story at thesuddareport.com`.
 3. Generate the JPEG and look at it (overflow warnings, readable headline). Apply any image/caption feedback from
    Lidia's reply.
 4. Post with the `instagram-post` Supabase function: insert a row in `public.instagram_posts` (status 'approved',
