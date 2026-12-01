@@ -5,13 +5,13 @@ import { site } from "@/lib/site";
 export const revalidate = 300;
 
 export default async function Home() {
-  const articles = await getLatestArticles({ limit: 13 });
+  const articles = await getLatestArticles({ limit: 11 });
   if (articles.length === 0) {
     return <p className="py-20 text-center font-ui text-muted">No stories yet. The sun is still rising.</p>;
   }
   const [lead, ...rest] = articles;
-  const grid = rest.slice(0, 6);
-  const more = rest.slice(6);
+  const sidebar = rest.slice(0, 4);
+  const grid = rest.slice(4, 10);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -28,7 +28,7 @@ export default async function Home() {
         <ArticleCard article={lead} variant="lead" />
         <aside aria-label="More headlines">
           <h2 className="mb-2 font-ui text-xs font-bold uppercase tracking-widest text-maroon">Also making waves</h2>
-          {(more.length ? more : grid.slice(0, 4)).map((a) => (
+          {sidebar.map((a) => (
             <ArticleCard key={a.id} article={a} variant="compact" />
           ))}
         </aside>
