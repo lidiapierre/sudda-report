@@ -31,6 +31,7 @@ const C = {
   maroon: "#7a1f2b",
   saffron: "#e8a33d",
   teal: "#0f6b6b",
+  breaking: "#c8102e",
 };
 
 const esc = (s = "") =>
@@ -237,17 +238,25 @@ function postSlide(spec, ctx) {
   }
   if (style.startsWith("news")) {
     // Newswire-style: photo fading into a solid brand band, logo pill on the seam, date pill, headline, footer strip.
-    const band = style === "news-ink" ? "#1b1715" : style === "news-teal" ? C.teal : C.maroon;
+    // Breaking News articles (kicker "Breaking News" or spec.breaking) keep the charcoal layout but get the
+    // red accent and a BREAKING NEWS banner across the top of the photo.
+    const breaking = spec.breaking === true || /^breaking/i.test(spec.kicker ?? "");
+    const band = breaking || style === "news-ink" ? "#1b1715" : style === "news-teal" ? C.teal : C.maroon;
+    const accent = breaking ? C.breaking : C.maroon;
+    const banner = breaking
+      ? `<div class="ui" style="position:absolute;left:0;right:0;top:0;height:92px;background:${C.breaking};display:flex;align-items:center;justify-content:center;gap:18px;font-size:40px;font-weight:800;letter-spacing:.22em;color:#fff;text-transform:uppercase"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff"></span>Breaking news</div>`
+      : "";
     return `
 <div class="slide" style="background:${band}">
   <div style="position:absolute;left:0;right:0;top:0;height:800px;overflow:hidden">
     <img src="${ctx.cover}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}">
   </div>
+  ${banner}
   <div style="position:absolute;left:0;right:0;top:470px;height:340px;background:linear-gradient(180deg,${band}00 0%,${band}99 55%,${band} 100%)"></div>
   <div style="position:absolute;left:0;right:0;top:746px;display:flex;justify-content:center;align-items:center;gap:28px">
-    <div style="flex:1;height:3px;background:${C.maroon}"></div>
+    <div style="flex:1;height:3px;background:${accent}"></div>
     <img src="${ctx.logo}" style="width:340px;display:block">
-    <div style="flex:1;height:3px;background:${C.maroon}"></div>
+    <div style="flex:1;height:3px;background:${accent}"></div>
   </div>
   <div class="ui" style="position:absolute;left:0;right:0;top:818px;display:flex;justify-content:center">
     <span style="border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 20px;font-size:17px;font-weight:600;letter-spacing:.1em;color:#fff">${dateLine(spec)}</span>
@@ -256,7 +265,7 @@ function postSlide(spec, ctx) {
     <div class="display fit" data-fit data-max="62" data-min="38" style="font-weight:800;line-height:1.12;color:#fff;max-height:290px">${inline(spec.headline)}</div>
   </div>
   <div style="position:absolute;left:70px;right:70px;top:1222px;height:2px;background:rgba(255,255,255,.35)"></div>
-  <div class="ui" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:${C.newsprint};display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:500;color:${C.ink}">Read the full story at&nbsp;<strong style="font-weight:700;color:${C.maroon}">${SITE}</strong></div>
+  <div class="ui" style="position:absolute;left:0;right:0;bottom:0;height:78px;background:${C.newsprint};display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:500;color:${C.ink}">Read the full story at&nbsp;<strong style="font-weight:700;color:${accent}">${SITE}</strong></div>
 </div>`;
   }
   const maroon = style === "maroon";
