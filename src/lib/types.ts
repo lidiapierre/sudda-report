@@ -48,6 +48,8 @@ export interface Article {
   submitted_at: string | null;
   approved_at: string | null;
   published_at: string | null;
+  /** Set = this story was Breaking News; it is labelled as such until this time passes. */
+  breaking_until: string | null;
   created_at: string;
   updated_at: string;
   category?: Category | null;

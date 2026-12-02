@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { getCategories } from "@/lib/content";
+import { hasActiveBreaking, getCategories } from "@/lib/content";
 import { site } from "@/lib/site";
 import { Wordmark } from "./Logo";
 
 export async function Masthead() {
-  const categories = await getCategories();
+  const [categories, breaking] = await Promise.all([getCategories(), hasActiveBreaking()]);
   const today = new Intl.DateTimeFormat("en-GB", {
     weekday: "long",
     day: "numeric",
@@ -27,9 +27,16 @@ export async function Masthead() {
       </div>
       <nav aria-label="Sections" className="border-t border-rule">
         <ul className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 py-2 font-ui text-sm font-medium sm:justify-center">
+          {breaking && (
+            <li className="shrink-0">
+              <Link href="/category/breaking" className="font-bold uppercase tracking-wide text-breaking hover:opacity-80">
+                Breaking News
+              </Link>
+            </li>
+          )}
           {categories.map((c) => (
             <li key={c.id} className="shrink-0">
-              <Link href={`/category/${c.slug}`} className={c.slug === "breaking" ? "font-bold text-breaking hover:opacity-80" : "hover:text-maroon"}>
+              <Link href={`/category/${c.slug}`} className="hover:text-maroon">
                 {c.name}
               </Link>
             </li>
