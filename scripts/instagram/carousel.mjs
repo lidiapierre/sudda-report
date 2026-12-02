@@ -244,7 +244,7 @@ function postSlide(spec, ctx) {
     const band = breaking || style === "news-ink" ? "#1b1715" : style === "news-teal" ? C.teal : C.maroon;
     const accent = breaking ? C.breaking : C.maroon;
     const banner = breaking
-      ? `<div class="ui" style="position:absolute;left:0;right:0;top:0;height:92px;background:${C.breaking};display:flex;align-items:center;justify-content:center;gap:18px;font-size:40px;font-weight:800;letter-spacing:.22em;color:#fff;text-transform:uppercase"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:#fff"></span>Breaking news</div>`
+      ? `<div class="ui" style="position:absolute;left:0;top:0;height:84px;padding:0 90px 0 40px;background:linear-gradient(90deg,#0b3aa8 0%,${C.breaking} 55%,rgba(21,88,214,0) 100%);display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;letter-spacing:.2em;color:#fff;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.25)"><span style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#fff"></span>Breaking news</div>`
       : "";
     return `
 <div class="slide" style="background:${band}">
