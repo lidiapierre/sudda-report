@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Article } from "@/lib/types";
-import { categoryAccent } from "@/lib/categories";
+import { categoryAccent, isBreakingNow } from "@/lib/categories";
 import { ArticleImage } from "./ArticleImage";
 
 export function formatDate(iso: string | null) {
@@ -13,7 +13,7 @@ export function ArticleCard({ article, variant = "default" }: { article: Article
   if (variant === "compact") {
     return (
       <article className="border-t border-rule py-3">
-        <p className={`font-ui text-[0.7rem] font-semibold uppercase tracking-widest ${categoryAccent(article.category?.slug)}`}>{article.category?.name}</p>
+        <p className={`font-ui text-[0.7rem] font-semibold uppercase tracking-widest ${categoryAccent(article)}`}>{isBreakingNow(article) ? "Breaking News · " : ""}{article.category?.name}</p>
         <h3 className="font-display text-lg leading-snug">
           <Link href={href} className="hover:text-maroon">{article.headline}</Link>
         </h3>
@@ -26,8 +26,8 @@ export function ArticleCard({ article, variant = "default" }: { article: Article
       <Link href={href} tabIndex={-1} aria-hidden="true">
         <ArticleImage article={article} priority={lead} />
       </Link>
-      <p className={`font-ui text-[0.7rem] font-semibold uppercase tracking-widest ${categoryAccent(article.category?.slug)}`}>
-        {article.category?.name}
+      <p className={`font-ui text-[0.7rem] font-semibold uppercase tracking-widest ${categoryAccent(article)}`}>
+        {isBreakingNow(article) ? "Breaking News · " : ""}{article.category?.name}
       </p>
       <h2 className={`font-display leading-tight ${lead ? "text-3xl sm:text-4xl" : "text-xl"}`}>
         <Link href={href} className="hover:text-maroon">{article.headline}</Link>

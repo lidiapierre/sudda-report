@@ -57,7 +57,8 @@ with img as (
   returning reviewer_id
 )
 update articles set image_id = (select id from img), status = 'published',
-  approved_by = (select reviewer_id from r), approved_at = now()
+  approved_by = (select reviewer_id from r), approved_at = now(),
+  breaking_until = null  -- breaking story: now() + interval '48 hours' (see below)
 where id = '<article id>' returning slug, status;
 ```
 
@@ -87,6 +88,11 @@ select $slug$<slug>-<4 random chars>$slug$,
 from run
 returning id, slug;
 ```
+
+**Breaking News.** It is a flag, not a category: the article keeps its own category (`category slug`) and, when
+Lidia asks for a breaking story, gets `breaking_until = now() + interval '48 hours'` in the publish statement above.
+The site shows the red Breaking News label and nav link until then and lists it in /category/breaking forever;
+after expiry it is an ordinary story. Add `"breaking": true` to the Instagram spec.
 
 Never write `approved_by`, `approved_at`, `published_at` or a published status except in step 4 after her photo
 pick. The database refuses to publish anything without an approving review.

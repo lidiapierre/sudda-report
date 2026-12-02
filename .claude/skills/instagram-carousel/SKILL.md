@@ -30,8 +30,8 @@ site and Instagram. Outside that flow, only produce the images and caption for L
 Default format is one image, charcoal layout (`"layout": "post"`, `"style": "news-ink"`, see
 `scripts/instagram/examples/land-post.json`).
 
-1. Spec: `kicker` = the article's real category name (for "Breaking News" the script automatically adds the red
-   accent and a BREAKING NEWS banner to the charcoal layout; nothing else to set), `date` = publish date like "December 1, 2026" (date pill under
+1. Spec: `kicker` = the article's real category name. If the article has `breaking_until` set, add
+   `"breaking": true`: the script then adds the blue accent and a BREAKING NEWS banner to the charcoal layout, `date` = publish date like "December 1, 2026" (date pill under
    the logo), the cover from the article's image, `headline` as published.
 2. Caption: a longer news-style summary of the article in deadpan Sudda voice (a few short paragraphs, facts and
    best lines, no invented facts). No hashtags, no photo credit, no "link in bio". The last line is exactly

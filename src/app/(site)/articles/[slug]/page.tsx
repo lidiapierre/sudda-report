@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { categoryAccent } from "@/lib/categories";
+import { categoryAccent, isBreakingNow } from "@/lib/categories";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
 import { formatDate } from "@/components/ArticleCard";
@@ -62,9 +62,9 @@ export default async function ArticlePage({ params }: Props) {
         {article.category && (
           <Link
             href={`/category/${article.category.slug}`}
-            className={`font-ui text-xs font-semibold uppercase tracking-widest hover:text-maroon ${categoryAccent(article.category.slug)}`}
+            className={`font-ui text-xs font-semibold uppercase tracking-widest hover:text-maroon ${categoryAccent(article)}`}
           >
-            {article.category.name}
+            {isBreakingNow(article) ? "Breaking News · " : ""}{article.category.name}
           </Link>
         )}
       </div>

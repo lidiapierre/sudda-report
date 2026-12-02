@@ -31,7 +31,7 @@ const C = {
   maroon: "#7a1f2b",
   saffron: "#e8a33d",
   teal: "#0f6b6b",
-  breaking: "#c8102e",
+  breaking: "#1558d6",
 };
 
 const esc = (s = "") =>
@@ -238,8 +238,8 @@ function postSlide(spec, ctx) {
   }
   if (style.startsWith("news")) {
     // Newswire-style: photo fading into a solid brand band, logo pill on the seam, date pill, headline, footer strip.
-    // Breaking News articles (kicker "Breaking News" or spec.breaking) keep the charcoal layout but get the
-    // red accent and a BREAKING NEWS banner across the top of the photo.
+    // Breaking News articles (spec.breaking true, or kicker "Breaking News") keep the charcoal layout but get the
+    // blue accent and a BREAKING NEWS banner across the top of the photo.
     const breaking = spec.breaking === true || /^breaking/i.test(spec.kicker ?? "");
     const band = breaking || style === "news-ink" ? "#1b1715" : style === "news-teal" ? C.teal : C.maroon;
     const accent = breaking ? C.breaking : C.maroon;
