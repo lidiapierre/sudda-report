@@ -22,7 +22,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 
 - Villa Owner Who Pays Staff 45,000 Rupees A Month Shares Moving Reflection On How Happy People Are Here With So Little
 - Surfer Who Moved To Arugam Bay To Escape Capitalism Now Owns Four Hostels And A Smoothie Bowl Franchise
-- Tourist In Bikini Turned Away From Kandy Temple Says Dress Code "Felt Quite Judgemental"
 - Tourist Takes Ella Train To See The Real Sri Lanka, Spends Whole Journey Filming Other Tourists Hanging Out Of The Door
 - Expat Facebook Group Spends 340 Comments Debating Fair Price Of A King Coconut, Agrees "They See You Coming"
 - $400-A-Night Retreat Teaches Guests To Let Go Of Material Attachments
