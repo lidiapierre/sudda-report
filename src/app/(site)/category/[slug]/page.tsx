@@ -39,7 +39,7 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <>
       <header className="mb-8 border-b border-rule pb-4">
-        <h1 className="font-display text-4xl">{category.name}</h1>
+        <h1 className={`font-display text-4xl ${category.slug === "breaking" ? "text-breaking" : ""}`}>{category.name}</h1>
         {category.description && <p className="mt-2 text-muted">{category.description}</p>}
       </header>
       {articles.length === 0 ? (

@@ -11,6 +11,7 @@
   --saffron: #e8a33d;
   --teal: #0f6b6b;
   --sunburn: #e8766a;
+  --breaking: #c8102e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,6 +23,7 @@
     --rule: #3a322b;
     --maroon: #e07a86;
     --teal: #5fc2bd;
+    --breaking: #ff6b6b;
   }
 }
 
@@ -35,6 +37,7 @@
   --color-saffron: var(--saffron);
   --color-teal: var(--teal);
   --color-sunburn: var(--sunburn);
+  --color-breaking: var(--breaking);
   --font-display: var(--font-playfair);
   --font-serif: var(--font-source-serif);
   --font-ui: var(--font-inter);

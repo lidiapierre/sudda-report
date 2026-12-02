@@ -29,7 +29,7 @@ export async function Masthead() {
         <ul className="mx-auto flex max-w-6xl gap-5 overflow-x-auto px-4 py-2 font-ui text-sm font-medium sm:justify-center">
           {categories.map((c) => (
             <li key={c.id} className="shrink-0">
-              <Link href={`/category/${c.slug}`} className="hover:text-maroon">
+              <Link href={`/category/${c.slug}`} className={c.slug === "breaking" ? "font-bold text-breaking hover:opacity-80" : "hover:text-maroon"}>
                 {c.name}
               </Link>
             </li>

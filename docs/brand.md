@@ -21,6 +21,7 @@ The box keeps its maroon in dark mode too.
 | saffron | `#e8a33d` | the full-stop sun, highlights |
 | teal | `#0f6b6b` | category labels, links |
 | sunburn | `#e8766a` | warm accent |
+| breaking | `#c8102e` (dark `#ff6b6b`) | "Breaking News" category only: nav link, labels, category title |
 Dark mode is supported via CSS variables in `globals.css`.
 
 **Type:** Playfair Display (headlines), Source Serif 4 (body), Inter (labels and UI).

@@ -6,6 +6,7 @@ import type { Article, Category } from "./types";
  * database and always pass through the approval queue.
  */
 export const sampleCategories: Category[] = [
+  { id: "c-breaking", slug: "breaking", name: "Breaking News", description: "Developing stories. Facts may change by the time you finish reading this.", sort_order: 0 },
   { id: "c-surf", slug: "surf", name: "Surf Scene", description: "Line-ups, longboards and the endless search for an uncrowded break.", sort_order: 1 },
   { id: "c-wellness", slug: "wellness", name: "Wellness", description: "Yoga retreats, sound baths and spiritual awakenings at resort prices.", sort_order: 2 },
   { id: "c-expat", slug: "expat-life", name: "Expat Life", description: "Visas, nomads, rent and the people who came for two weeks in 2019.", sort_order: 3 },
