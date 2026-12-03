@@ -11,6 +11,8 @@ export const site = {
   description:
     "The Sudda Report is a satirical news site about life in Sri Lanka for expats, digital nomads and tourists. Everything here is made up.",
   url: rawUrl.replace(/\/+$/, ""),
+  instagramUrl: "https://www.instagram.com/thesuddareport/",
+  instagramHandle: "@thesuddareport",
   locale: "en_LK",
   disclaimerShort: "Satire. Every story on this site is made up.",
 };

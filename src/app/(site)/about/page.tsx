@@ -27,6 +27,14 @@ export default function AboutPage() {
         statistics are invented for comedic purposes. Nothing here is news, and nothing here should be relied on as
         fact or advice. Any resemblance to real people, living or dead, or to real events is coincidental.
       </p>
+      <h2>Follow us</h2>
+      <p>
+        We post on Instagram at{" "}
+        <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer">
+          {site.instagramHandle}
+        </a>
+        .
+      </p>
       <h2>Images</h2>
       <p>
         Pictures are stock photos (from free sources such as Unsplash, Pexels and Pixabay, credited on each article)

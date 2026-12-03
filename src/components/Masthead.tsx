@@ -41,6 +41,11 @@ export async function Masthead() {
               </Link>
             </li>
           ))}
+          <li className="shrink-0">
+            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-maroon">
+              Instagram
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

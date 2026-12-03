@@ -15,6 +15,7 @@ export function Footer() {
         </div>
         <ul className="flex gap-4 sm:flex-col sm:text-right">
           <li><Link href="/about" className="hover:text-maroon">About &amp; disclaimer</Link></li>
+          <li><a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-maroon">Instagram</a></li>
           <li><Link href="/feed.xml" className="hover:text-maroon">RSS</Link></li>
         </ul>
       </div>
