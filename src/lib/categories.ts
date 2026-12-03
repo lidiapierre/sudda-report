@@ -1,5 +1,6 @@
 import type { Article, Category } from "./types";
 
+// NOTE: production once served a stale build that predated this flag (out-of-order deploys); redeploying main fixes it.
 // Breaking News is a flag with an expiry on an article (articles.breaking_until), not a category, so a story
 // keeps its own category. /category/breaking is a virtual page listing every story that was ever flagged.
 export const BREAKING_SLUG = "breaking";
