@@ -31,7 +31,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 - Influencer Waits 45 Minutes For Fishermen To Leave So She Can Get Authentic Fishing Village Shot
 - Influencer Posts Heartfelt Caption About Embracing The Simple Life From Villa With Staff Of Nine
 - Man Mourns That Sri Lanka "Isn't What It Was Five Years Ago," When He Arrived To Open A Café
-- Woman Who Has Lived In Ahangama For Three Weeks Now Refers To It As "My Village"
 
 When you write one of these, remove it from this list in the same change, or tell the editor to.
 
