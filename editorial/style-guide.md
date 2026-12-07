@@ -33,9 +33,22 @@ never for who they are: never for being poor, local, religious, or of any ethnic
 
 ## 3. Headlines
 
-Write five candidates, then pick the best. Title case, present tense, no puns. The headline carries the whole joke
-and can be as long as it needs to be. These are the editor's reference headlines, grouped by the pattern that makes
-them work:
+Write five candidates, then pick the best. Title case, present tense, no puns. The headline carries the whole joke.
+
+**Vary the shape (editor, 2026-12-07).** The long "Person Who Does X Does Y" formula gets boring when every headline
+uses it. Before proposing, read the last 10 published headlines and avoid the shape most of them share. The five
+candidates must use at least four different shapes, for example:
+
+- **Bulletin:** short and flat, two to five words ("Sri Lanka Still Hot").
+- **Ticker or count:** "Sri Lanka Enters Day 9,125 Of Heatwave".
+- **Quote-led:** the oblivious line in quotes, then who said it.
+- **Question or explainer:** "Is Sri Lanka Getting Hotter, Or Did You Just Arrive?"
+- **Official notice, report or study:** a ranking, survey, forecast or announcement played straight.
+- **Institution or object as subject:** the hotel, the dog, the train, the Facebook group does the thing.
+- **The long contradiction:** the Onion-style one-liner below. Still welcome, just not every time.
+
+Short headlines are fine; length is never the goal. These are the editor's reference headlines, grouped by the
+pattern that makes the contradiction work (the joke patterns, not the only sentence shape):
 
 1. **Says one thing, does another:** "Ayurveda Guest Rebalances All Seven Chakras, Still Haggles Tuk-Tuk Driver Down
    100 Rupees"; "$400-A-Night Retreat Teaches Guests To Let Go Of Material Attachments"; "Influencer Posts Heartfelt

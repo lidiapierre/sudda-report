@@ -23,7 +23,8 @@ pick. If she gives feedback at any step, apply it and show the step again.
    `select headline, created_at from articles order by created_at desc limit 15;`
    Follow the style guide for voice, targets and red lines. Never invent policy it does not contain.
 
-1. **Five headlines.** Propose 5 numbered headlines across different themes, mixing ideas from the approved
+1. **Five headlines.** Propose 5 numbered headlines across different themes and at least four different headline
+   shapes (style guide section 3, "Vary the shape"; avoid the shape most recent headlines share), mixing ideas from the approved
    backlog in `themes.md` with fresh ones in the same spirit. One line each, plus a few words on the angle. Ask
    her to pick one (or tweak one). Stop and wait.
 
