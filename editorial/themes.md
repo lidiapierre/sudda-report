@@ -22,7 +22,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 
 - Villa Owner Who Pays Staff 45,000 Rupees A Month Shares Moving Reflection On How Happy People Are Here With So Little
 - $400-A-Night Retreat Teaches Guests To Let Go Of Material Attachments
-- Ecstatic Dance Collective Asks Temple To Turn Down Pirith Chanting During Sound Bath
 - Expat Who Hasn't Paid Tax In Any Country Since 2019 Has Strong Opinions On Sri Lankan Corruption
 - Courageous Tourist Saves Street Puppy For Exact Duration Of 10-Day Stay
 - Woman Who Adopted Puppy For Instagram Releases It "Back To Its Natural Habitat" Outside Hotel At Checkout
