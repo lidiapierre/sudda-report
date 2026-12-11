@@ -36,4 +36,3 @@ When you write one of these, remove it from this list in the same change, or tel
 - Beginner Who Stood Up Once On Tuesday Now Finds Weligama "A Bit Crowded These Days"
 - Man On His Fourth Lesson Paddles Out At Main Point To "Test Himself," Tests Twenty Other People
 - Surf Camp Guest Pays 1,800 Euros To Be Pushed Into Whitewater By 14-Year-Old Who Learned For Free
-- Surf Camp Adds Yoga, Ice Baths And Breathwork To Fill The Six Hours A Day Nobody Is Surfing
