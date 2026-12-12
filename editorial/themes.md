@@ -21,7 +21,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 ## Approved headline ideas not yet written
 
 - $400-A-Night Retreat Teaches Guests To Let Go Of Material Attachments
-- Expat Who Hasn't Paid Tax In Any Country Since 2019 Has Strong Opinions On Sri Lankan Corruption
 - Courageous Tourist Saves Street Puppy For Exact Duration Of 10-Day Stay
 - Woman Who Adopted Puppy For Instagram Releases It "Back To Its Natural Habitat" Outside Hotel At Checkout
 - Influencer Waits 45 Minutes For Fishermen To Leave So She Can Get Authentic Fishing Village Shot
