@@ -24,7 +24,6 @@ How each sensitive theme is handled is in `style-guide.md`, section 7 (Red lines
 - Woman Who Adopted Puppy For Instagram Releases It "Back To Its Natural Habitat" Outside Hotel At Checkout
 - Influencer Waits 45 Minutes For Fishermen To Leave So She Can Get Authentic Fishing Village Shot
 - Influencer Posts Heartfelt Caption About Embracing The Simple Life From Villa With Staff Of Nine
-- Man Mourns That Sri Lanka "Isn't What It Was Five Years Ago," When He Arrived To Open A Café
 
 When you write one of these, remove it from this list in the same change, or tell the editor to.
 
